@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebRTC P2P 文件传输</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>WebRTC P2P 文件传输</h1>
+      <p class="subtitle">浏览器直连 · 无需上传云 · 大文件分片传输</p>
+    </header>
+
+    <section id="login-panel" class="panel">
+      <h2>加入房间</h2>
+      <div class="form-row">
+        <label>房间号</label>
+        <input id="room-input" type="text" placeholder="例如：abc123" />
+      </div>
+      <div class="form-row">
+        <label>昵称</label>
+        <input id="name-input" type="text" placeholder="例如：小明" />
+      </div>
+      <button id="join-btn" class="primary">加入</button>
+      <p id="login-error" class="error"></p>
+    </section>
+
+    <section id="room-panel" class="panel hidden">
+      <div class="room-header">
+        <div>
+          <h2>房间：<span id="room-id"></span></h2>
+          <p id="role-text"></p>
+        </div>
+        <div>
+          <p>连接状态：<span id="conn-status">等待对方加入...</span></p>
+        </div>
+      </div>
+
+      <div class="room-info">
+        <h3>房间成员</h3>
+        <ul id="users-list"></ul>
+      </div>
+
+      <div class="transfer-section">
+        <h3>发送文件</h3>
+        <div id="drop-zone" class="drop-zone">
+          <p>拖拽文件到此处，或</p>
+          <button id="pick-file-btn" type="button">选择文件</button>
+          <input id="file-input" type="file" hidden />
+          <p class="hint">支持任意大小文件（通过 DataChannel 分片传输）</p>
+        </div>
+
+        <div id="outgoing-box" class="transfer-box hidden">
+          <div class="file-info">
+            <strong id="outgoing-name"></strong>
+            <span id="outgoing-size"></span>
+          </div>
+          <div class="progress">
+            <div id="outgoing-bar" class="progress-bar"></div>
+          </div>
+          <div class="progress-text">
+            <span id="outgoing-percent">0%</span>
+            <span id="outgoing-speed">0 KB/s</span>
+          </div>
+          <button id="cancel-send-btn" class="danger hidden">取消</button>
+          <div id="outgoing-paused-badge" class="paused-badge hidden">已被对方暂停</div>
+        </div>
+      </div>
+
+      <div class="transfer-section">
+        <h3>接收文件</h3>
+        <div id="incoming-box" class="transfer-box hidden">
+          <div class="file-info">
+            <strong id="incoming-name"></strong>
+            <span id="incoming-size"></span>
+          </div>
+          <div class="progress">
+            <div id="incoming-bar" class="progress-bar receive"></div>
+          </div>
+          <div class="progress-text">
+            <span id="incoming-percent">0%</span>
+            <span id="incoming-speed">0 KB/s</span>
+          </div>
+          <a id="download-link" class="primary hidden" download>下载文件</a>
+          <div id="incoming-controls" class="control-row hidden">
+            <button id="pause-receive-btn" class="warning">暂停</button>
+            <button id="resume-receive-btn" class="success hidden">恢复</button>
+          </div>
+        </div>
+        <div id="no-incoming" class="hint">等待对方发送文件...</div>
+      </div>
+
+      <div class="log-section">
+        <h3>日志</h3>
+        <div id="log" class="log"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
